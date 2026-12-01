@@ -1055,7 +1055,8 @@ curl -X GET
       "farm": {
         "id": 656,
         "name": "Borgeby Farm"
-      }
+      },
+      "metadata": null
     },
     "survey_date": "2018-06-25T19:19:27.000Z",
     "upload_date": "2018-06-25T20:50:14.870Z",
@@ -1102,7 +1103,8 @@ curl -X GET
       "farm": {
         "id": 656,
         "name": "Borgeby Farm"
-      }
+      },
+      "metadata": null
     },
     "survey_date": "2018-07-02T10:12:44.000Z",
     "upload_date": "2018-07-02T11:03:51.214Z",
@@ -1110,7 +1112,7 @@ curl -X GET
     "thumbnail_url": "https://app.solvi.ag/projects/9998/thumbnail.png",
     "metadata": null,
     "number_images": 0,
-    "bands": "rgb",
+    "bands": null,
     "zonal_statistics": false
   }
 ]
@@ -1175,7 +1177,8 @@ curl -X GET
         "farm": {
             "id": 656,
             "name": "Borgeby Farm"
-        }
+        },
+        "metadata": null
     },
     "survey_date": "2018-06-25T19:19:27.000Z",
     "upload_date": "2018-06-25T20:50:14.870Z",
