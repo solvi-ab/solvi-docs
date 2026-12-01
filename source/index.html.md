@@ -543,7 +543,16 @@ curl -X GET
         "status": "processed",
         "type": "overlapping",
         "name": "27-FEB-2018",
-        "field_name": "Wheat field",
+        "field": {
+          "id": 199,
+          "name": "wheat field",
+          "identifier": "wheat field",
+          "farm": {
+            "id": 656,
+            "name": "My farm"
+          },
+          "metadata": null
+        },
         "survey_date": "2018-02-26T14:19:36.000Z",
         "upload_date": "2018-02-27T12:45:05.556Z",
         "url": "https://app.solvi.ag/projects/1291",
