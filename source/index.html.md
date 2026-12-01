@@ -1048,11 +1048,10 @@ curl -X GET
       "name": "Joe Smith",
       "email": "joe@example.com"
     },
-    "plant_counts": "",
     "field": {
       "id": 9999,
       "name": "Winter Wheat",
-      "identfier": "WW-01",
+      "identifier": "WW-01",
       "farm": {
         "id": 656,
         "name": "Borgeby Farm"
@@ -1087,9 +1086,32 @@ curl -X GET
     }
   },
   {
-    "name": "New project",
-    "url": "https://app.solvi.ag/projects/new",
-    "metadata": null
+    "project_id": 9998,
+    "status": "not_processed",
+    "type": "overlapping",
+    "name": "02-JUL-2018",
+    "plant_counts": "",
+    "user": {
+      "name": "Joe Smith",
+      "email": "joe@example.com"
+    },
+    "field": {
+      "id": 9999,
+      "name": "Winter Wheat",
+      "identifier": "WW-01",
+      "farm": {
+        "id": 656,
+        "name": "Borgeby Farm"
+      }
+    },
+    "survey_date": "2018-07-02T10:12:44.000Z",
+    "upload_date": "2018-07-02T11:03:51.214Z",
+    "url": "https://app.solvi.ag/projects/9998/resume",
+    "thumbnail_url": "https://app.solvi.ag/projects/9998/thumbnail.png",
+    "metadata": null,
+    "number_images": 0,
+    "bands": "rgb",
+    "zonal_statistics": false
   }
 ]
 ```
@@ -1149,7 +1171,7 @@ curl -X GET
     "field": {
         "id": 9999,
         "name": "Winter Wheat",
-        "identfier": "WW-01",
+        "identifier": "WW-01",
         "farm": {
             "id": 656,
             "name": "Borgeby Farm"
