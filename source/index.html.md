@@ -541,13 +541,17 @@ curl -X GET
       {
         "project_id": 1291,
         "status": "processed",
+        "type": "overlapping",
         "name": "27-FEB-2018",
         "field_name": "Wheat field",
         "survey_date": "2018-02-26T14:19:36.000Z",
         "upload_date": "2018-02-27T12:45:05.556Z",
         "url": "https://app.solvi.ag/projects/1291",
         "thumbnail_url": "https://app.solvi.ag/projects/1291/thumbnail.png",
-        "metadata": null
+        "metadata": null,
+        "camera": "FC6310",
+        "resolution": 0.0213,
+        "zonal_statistics": false
       }
     ],
     "farm": {
@@ -1037,6 +1041,7 @@ curl -X GET
   {
     "project_id": 9999,
     "status": "processed",
+    "type": "overlapping",
     "name": "25-JUN-2018",
     "plant_counts": "published",
     "user": {
@@ -1060,6 +1065,9 @@ curl -X GET
     "metadata": null,
     "number_images": 322,
     "bands": "rgb",
+    "camera": "FC6310",
+    "resolution": 0.0213,
+    "zonal_statistics": true,
     "crop": "Wheat",
     "relative_altitude": 99.9,
     "absolute_altitude": 95.443,
@@ -1100,7 +1108,7 @@ This endpoint retrieves the projects created by the user and the projects on far
 | field_id         | optional | Only return projects on the field with this id                                                                                                                                    |
 | farm_id          | optional | Only return projects on the farm with this id                                                                                                                                     |
 | status           | optional | Only return projects with this status: `processed`, `not_processed` or `failed`                                                                                                   |
-| type             | optional | Only return projects of this type: `overlapping` or `stitched`                                                                                                                    |
+| type             | optional | Only return projects of this type: `overlapping`, `stitched` or `scouting`                                                                                                        |
 | bands            | optional | Only return projects with these bands, for example `rgb`                                                                                                                          |
 | crop             | optional | Only return projects with this crop                                                                                                                                               |
 | plant_counts     | optional | Only return projects with plant counts in this state: `requested`, `review`, `bad_request` or `published`                                                                         |
@@ -1109,6 +1117,15 @@ This endpoint retrieves the projects created by the user and the projects on far
 | survey_date_to   | optional | Only return projects surveyed on or before this date, formatted as YYYY-MM-DD                                                                                                     |
 
 The list also accepts the parameters common to [all lists](#lists-and-paging), including `scope` and `user_id`.
+
+These fields of a project need more explanation than the example gives:
+
+| Field            | Description                                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| type             | The project's type: `overlapping`, `stitched` or `scouting`, the same names the `type` parameter takes                           |
+| camera           | The camera model the imagery was captured with; omitted when unknown                                                             |
+| resolution       | The orthomosaic's ground sample distance in meters per pixel, as a number, for example `0.0213`; omitted when unknown            |
+| zonal_statistics | `true` when the project has zonal statistics, otherwise `false`                                                                  |
 
 ## Project outputs
 
@@ -1126,6 +1143,7 @@ curl -X GET
   {
     "project_id": 9999,
     "status": "processed",
+    "type": "overlapping",
     "name": "25-JUN-2018",
     "plant_counts": "published",
     "field": {
@@ -1146,11 +1164,14 @@ curl -X GET
       "ortho": "https://solvi-projects.s3.eu-west-1.amazonaws.com/uploads/ed12e5f6-b6c9-4df8-9522-1dbc29be854b/results/ortho.tiff?...",
       "dem": "https://solvi-projects-dev.s3.eu-west-1.amazonaws.com/uploads/ed12e5f6-b6c9-4df8-9522-1dbc29be854b/results/dem.tiff?..."
     },
-    "metadata": null
+    "metadata": null,
+    "camera": "FC6310",
+    "resolution": 0.0213,
+    "zonal_statistics": true
   },
 ```
 
-This endpoint retrieves projects created by the user or shared with the user by others.
+This endpoint retrieves projects created by the user or shared with the user by others. The project has the same fields as in the [projects list](#get-projects), plus `resources`.
 
 The included `resources` are URLs that can be used to fetch the project outputs. These resource URLs are temporary, with a lifetime of 15 minutes before they expire.
 
