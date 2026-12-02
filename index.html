@@ -1037,13 +1037,26 @@ and projects created through the API all support attaching arbitrary data to the
       </span><span class="p">{</span><span class="w">
         </span><span class="nl">"project_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1291</span><span class="p">,</span><span class="w">
         </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"processed"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"overlapping"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"27-FEB-2018"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"field_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wheat field"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">199</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wheat field"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wheat field"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"farm"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">656</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My farm"</span><span class="w">
+          </span><span class="p">},</span><span class="w">
+          </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+        </span><span class="p">},</span><span class="w">
         </span><span class="nl">"survey_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-02-26T14:19:36.000Z"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"upload_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-02-27T12:45:05.556Z"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/1291"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/1291/thumbnail.png"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+        </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"camera"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FC6310"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"resolution"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0213</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"zonal_statistics"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
       </span><span class="p">}</span><span class="w">
     </span><span class="p">],</span><span class="w">
     </span><span class="nl">"farm"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -1583,7 +1596,7 @@ retrieved from the example above:</p>
 </blockquote>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> GET
   <span class="nt">-H</span> <span class="s2">"Authorization: Bearer &lt;user-jwt-token&gt;"</span>
-  <span class="s1">'https://api.solvi.ag/v1/projects?field_geom={"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[100.0, 0.0],[101.0, 0.0],[101.0, 1.0],[100.0, 1.0],[100.0, 0.0]]]}]}'</span>
+  <span class="s1">'https://api.solvi.ag/v1/projects?field_geom={"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[100.0, 0.0],[101.0, 0.0],[101.0, 1.0],[100.0, 1.0],[100.0, 0.0]]]}}]}'</span>
 </code></pre></div>
 <blockquote>
 <p>Example response:</p>
@@ -1592,21 +1605,22 @@ retrieved from the example above:</p>
   </span><span class="p">{</span><span class="w">
     </span><span class="nl">"project_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9999</span><span class="p">,</span><span class="w">
     </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"processed"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"overlapping"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"25-JUN-2018"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"plant_counts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"published"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"user"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
       </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Joe Smith"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"joe@example.com"</span><span class="w">
     </span><span class="p">},</span><span class="w">
-    </span><span class="nl">"plant_counts"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
     </span><span class="nl">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
       </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9999</span><span class="p">,</span><span class="w">
       </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Winter Wheat"</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"identfier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WW-01"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WW-01"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"farm"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">656</span><span class="p">,</span><span class="w">
         </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Borgeby Farm"</span><span class="w">
-      </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="nl">"survey_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-25T19:19:27.000Z"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"upload_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-25T20:50:14.870Z"</span><span class="p">,</span><span class="w">
@@ -1615,6 +1629,9 @@ retrieved from the example above:</p>
     </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
     </span><span class="nl">"number_images"</span><span class="p">:</span><span class="w"> </span><span class="mi">322</span><span class="p">,</span><span class="w">
     </span><span class="nl">"bands"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rgb"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"camera"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FC6310"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"resolution"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0213</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"zonal_statistics"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"crop"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wheat"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"relative_altitude"</span><span class="p">:</span><span class="w"> </span><span class="mf">99.9</span><span class="p">,</span><span class="w">
     </span><span class="nl">"absolute_altitude"</span><span class="p">:</span><span class="w"> </span><span class="mf">95.443</span><span class="p">,</span><span class="w">
@@ -1634,9 +1651,33 @@ retrieved from the example above:</p>
     </span><span class="p">}</span><span class="w">
   </span><span class="p">},</span><span class="w">
   </span><span class="p">{</span><span class="w">
-    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"New project"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/new"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+    </span><span class="nl">"project_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9998</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"not_processed"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"overlapping"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"02-JUL-2018"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"plant_counts"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"user"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Joe Smith"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"joe@example.com"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9999</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Winter Wheat"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WW-01"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"farm"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">656</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Borgeby Farm"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"survey_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-07-02T10:12:44.000Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"upload_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-07-02T11:03:51.214Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9998/resume"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9998/thumbnail.png"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"number_images"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"bands"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"zonal_statistics"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">]</span><span class="w">
 </span></code></pre></div>
@@ -1654,7 +1695,7 @@ retrieved from the example above:</p>
 <tr>
 <td>field_geom</td>
 <td>optional</td>
-<td>Boundaries of the field as a polygon in <a href="https://geojson.org/geojson-spec.html#introduction">GeoJSON format</a> and EPSG:4326 coordinate system(lonlat); only projects whose extent overlaps the boundaries are returned</td>
+<td>Boundaries of the field in <a href="https://geojson.org/geojson-spec.html#introduction">GeoJSON format</a> and EPSG:4326 coordinate system (lonlat): a Polygon or MultiPolygon geometry, a Feature with such a geometry, or a FeatureCollection of such Features; only projects whose extent overlaps the boundaries are returned</td>
 </tr>
 <tr>
 <td>field_id</td>
@@ -1674,7 +1715,7 @@ retrieved from the example above:</p>
 <tr>
 <td>type</td>
 <td>optional</td>
-<td>Only return projects of this type: <code>overlapping</code> or <code>stitched</code></td>
+<td>Only return projects of this type: <code>overlapping</code>, <code>stitched</code> or <code>scouting</code></td>
 </tr>
 <tr>
 <td>bands</td>
@@ -1709,6 +1750,32 @@ retrieved from the example above:</p>
 </tbody></table>
 
 <p>The list also accepts the parameters common to <a href="#lists-and-paging">all lists</a>, including <code>scope</code> and <code>user_id</code>.</p>
+
+<p>These fields of a project need more explanation than the example gives:</p>
+
+<table><thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>type</td>
+<td>The project&#39;s type: <code>overlapping</code>, <code>stitched</code> or <code>scouting</code>, the same names the <code>type</code> parameter takes</td>
+</tr>
+<tr>
+<td>camera</td>
+<td>The camera model the imagery was captured with; omitted when unknown</td>
+</tr>
+<tr>
+<td>resolution</td>
+<td>The orthomosaic&#39;s ground sample distance in meters per pixel, as a number, for example <code>0.0213</code>; omitted when unknown</td>
+</tr>
+<tr>
+<td>zonal_statistics</td>
+<td><code>true</code> when the project has zonal statistics, otherwise <code>false</code></td>
+</tr>
+</tbody></table>
 <h2 id='project-outputs'>Project outputs</h2>
 <blockquote>
 <p>Example request:</p>
@@ -1723,16 +1790,18 @@ retrieved from the example above:</p>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="w">  </span><span class="p">{</span><span class="w">
     </span><span class="nl">"project_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9999</span><span class="p">,</span><span class="w">
     </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"processed"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"overlapping"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"25-JUN-2018"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"plant_counts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"published"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9999</span><span class="p">,</span><span class="w">
         </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Winter Wheat"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"identfier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WW-01"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WW-01"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"farm"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
             </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">656</span><span class="p">,</span><span class="w">
             </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Borgeby Farm"</span><span class="w">
-        </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="nl">"survey_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-25T19:19:27.000Z"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"upload_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-25T20:50:14.870Z"</span><span class="p">,</span><span class="w">
@@ -1743,10 +1812,13 @@ retrieved from the example above:</p>
       </span><span class="nl">"ortho"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://solvi-projects.s3.eu-west-1.amazonaws.com/uploads/ed12e5f6-b6c9-4df8-9522-1dbc29be854b/results/ortho.tiff?..."</span><span class="p">,</span><span class="w">
       </span><span class="nl">"dem"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://solvi-projects-dev.s3.eu-west-1.amazonaws.com/uploads/ed12e5f6-b6c9-4df8-9522-1dbc29be854b/results/dem.tiff?..."</span><span class="w">
     </span><span class="p">},</span><span class="w">
-    </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+    </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"camera"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FC6310"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"resolution"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0213</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"zonal_statistics"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
   </span><span class="p">}</span><span class="err">,</span><span class="w">
 </span></code></pre></div>
-<p>This endpoint retrieves projects created by the user or shared with the user by others.</p>
+<p>This endpoint retrieves projects created by the user or shared with the user by others. The project has the same fields as in the <a href="#get-projects">projects list</a>, plus <code>resources</code>.</p>
 
 <p>The included <code>resources</code> are URLs that can be used to fetch the project outputs. These resource URLs are temporary, with a lifetime of 15 minutes before they expire.</p>
 <h3 id='http-request-23'>HTTP Request</h3>
