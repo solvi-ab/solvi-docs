@@ -1229,7 +1229,7 @@ curl -X GET
   'https://api.solvi.ag/v1/projects/<project-id>/tiles/<type>
 ```
 
-> Example response:
+> Example response for `ortho` and `dem`:
 
 ```json
 {
@@ -1245,6 +1245,21 @@ curl -X GET
 }
 ```
 
+> Example response for `plant_counts`:
+
+```json
+{
+  "url": "https://ts2.solvi.nu/.../plant_counts/.../tile/{z}/{x}/{y}.png?token=...",
+  "type": "tileset/plant_counts",
+  "number_plants": 24918,
+  "number_missing": 142,
+  "classes": {
+    "corn/-/-": 24918,
+    "missing": 142
+  }
+}
+```
+
 This endpoint retrieves a tile template URL, suitable for use with popular map clients like [OpenLayers](https://openlayers.org/) or [Leaflet](https://leafletjs.com/). The URLs are temporary, with a lifetime of at least 48 hours.
 
 Note that all types are not necessarily available for all projects. Requesting a tile type that is not available will give a HTTP 404 response.
@@ -1252,7 +1267,11 @@ Note that all types are not necessarily available for all projects. Requesting a
 For `ortho` and `dem` tiles (when response `type` is `"tileset/orthomosaic`), geographic bounds are returned in the `bounds` property, and the native
 resolution (meters/pixel) is given by `resolution`.
 
-For `plant_counts` (when response `type` is `"tileset/plant_counts`), `number_plants` and `number_missing` give totals for the detected plants.
+For `plant_counts` (when response `type` is `"tileset/plant_counts`), `number_plants` is the number of detected plants and `number_missing` the number of gaps where a plant was expected but none was found. `number_plants` does not include the missing plants.
+
+The `classes` property maps each class the detection found to its number of features. The class names come from the model the detection was run with, so they vary between projects: a maize detection may report `"corn/-/-"`, for example. Gaps are reported under the `missing` class, which is present only when the detection found any; `number_missing` is its count.
+
+The tiles draw every detected class in red, and missing plants in yellow behind them, matching how plant counts look in the Solvi web app.
 
 ### HTTP Request
 
