@@ -684,18 +684,11 @@ curl -X POST
 > Example response:
 
 ```json
-  {
-    "status": "success",
-    "project_id": 142,
-    "project_url": "https://app.solvi.ag/projects/142/photos/upload",
-    "imagery_upload_data": {
-      "url":"https://solvi-projects-dev.s3.eu-west-1.amazonaws.com",
-      "fields": {
-        [...]
-      },
-      "key_prefix":"uploads/26c1ce11-c9bf-4825-821c-72e9f600a6cf/originals/"
-    },
-  }
+{
+  "status": "success",
+  "project_id": 142,
+  "project_url": "https://app.solvi.ag/projects/142/resume"
+}
 ```
 
 This endpoint creates a new project which is required before imagery upload. In response, you will receive URL to upload-page for the newly created project where the user can be redirected.
