@@ -25,7 +25,7 @@ Like any REST API, Solvi's API indicates the result of a request through the HTT
   - `200` is used for `GET`, `PUT` and `DELETE` requests
   - `201` is returned after successfully creating a new entity from a `POST` request
   - `202` is returned when a `POST` request has started an asynchronous [task](#tasks); the response's `Location` header is the URL of the task
-- An _invalid request_ is indictaed by a `4xx` status:
+- An _invalid request_ is indicated by a `4xx` status:
   - `400` is used to indicate the parameters were invalid
   - `404` if the requested resource does not exist, or the user does not have access to it
   - `402` if the account does not have enough quota
@@ -33,7 +33,7 @@ Like any REST API, Solvi's API indicates the result of a request through the HTT
   - `409` if the request conflicts with the resource's current state, for example deleting a field that still has projects
   - `429` if the user has too many requests or tasks running at the same time; the `Retry-After` header gives the number of seconds to wait before trying again
 - `302` is used if the request was not properly authenticated (this will likely change in the future)
-- `5xx` means an internal error occurred: please contact support since this indicates a
+- `5xx` means an internal error occurred: please contact support, since this indicates a fault in Solvi rather than a problem with the request
 
 > Example error response:
 
@@ -44,7 +44,7 @@ Like any REST API, Solvi's API indicates the result of a request through the HTT
 }
 ```
 
-Error responses have a JSON body with a `status` property and, in most cases, a `message` describing the error.
+Error responses have a JSON body with a `status` property and, in most cases, a `message` describing the error. Some errors also have a `code` property, a string identifying the reason for the error that a program can act on; the endpoints that give one say so.
 
 ## Lists and paging
 
@@ -1839,6 +1839,12 @@ If `geojson` is omitted, the statistics are calculated for the zones already sav
 
 Unknown indices, indices that can't be calculated for the project, and plant count statistics for a project without published plant counts result in a `400 Bad request` response, and nothing is saved. A request without any of the three parameters is also answered with `400 Bad request`.
 
+If the statistics can't be calculated for the zones, the task fails with the error code `invalid_request`, and its `message` says why:
+
+- `The zones do not cover any of the project's data`
+- `The project has no data to calculate the statistics from`
+- `The statistics could not be calculated for these zones`, for any other reason
+
 If the project's zones are changed, for example on Solvi's web site, while the task is running, the task fails with the error code `conflict` and its statistics are not saved.
 
 A `404 Not found` is returned if the project does not exist, or the user is not allowed to edit it.
@@ -1940,6 +1946,30 @@ In addition to the zone features, the `indices` parameter lists the vegetation i
 For projects with published plant counts, plant count statistics can also be calculated by the optional parameter `extra_data`, which in this case should be set to `{"plant_counts": true}`.
 
 The endpoint responds with a GeoJSON FeatureCollection with the same geometries that were provided, but with properties added for the calculated statistics (if any). This response is also saved with the project, and can be viewed on Solvi's web site, and also later fetched with the GET endpoint below.
+
+> Example response when the zones do not overlap the project's data:
+
+```
+HTTP/1.1 404 Not Found
+```
+
+```json
+{
+  "status": "not found",
+  "message": "The zones do not cover any of the project's data",
+  "code": "empty_layer"
+}
+```
+
+If the statistics can't be calculated for the zones, nothing is saved, and the [error response](#http-response-codes) has a `code` saying why:
+
+| Status            | `code`                                  | `message`                                                 |
+| ----------------- | --------------------------------------- | --------------------------------------------------------- |
+| `404 Not found`   | `empty_layer`                           | The zones do not cover any of the project's data          |
+| `404 Not found`   | `missing_dataset`                       | The project has no data to calculate the statistics from  |
+| `400 Bad request` | another code, for example `bad_request` | The statistics could not be calculated for these zones    |
+
+A `404 Not found` without a `code` means the project does not exist, or the user is not allowed to edit it.
 
 At most 10000 zones can be posted in one request. The request is answered when the statistics have been calculated, which for large projects or many zones can take a long time: if the calculation does not finish within 55 minutes, a `504 Gateway Timeout` is returned. A user can have at most two requests to this endpoint running at the same time; a third gets a `429 Too Many Requests` response with a `Retry-After` header, giving the number of seconds to wait before trying again.
 
