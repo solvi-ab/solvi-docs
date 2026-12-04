@@ -430,7 +430,7 @@
 <li><code>201</code> is returned after successfully creating a new entity from a <code>POST</code> request</li>
 <li><code>202</code> is returned when a <code>POST</code> request has started an asynchronous <a href="#tasks">task</a>; the response&#39;s <code>Location</code> header is the URL of the task</li>
 </ul></li>
-<li>An <em>invalid request</em> is indictaed by a <code>4xx</code> status:
+<li>An <em>invalid request</em> is indicated by a <code>4xx</code> status:
 
 <ul>
 <li><code>400</code> is used to indicate the parameters were invalid</li>
@@ -441,7 +441,7 @@
 <li><code>429</code> if the user has too many requests or tasks running at the same time; the <code>Retry-After</code> header gives the number of seconds to wait before trying again</li>
 </ul></li>
 <li><code>302</code> is used if the request was not properly authenticated (this will likely change in the future)</li>
-<li><code>5xx</code> means an internal error occurred: please contact support since this indicates a</li>
+<li><code>5xx</code> means an internal error occurred: please contact support, since this indicates a fault in Solvi rather than a problem with the request</li>
 </ul>
 
 <blockquote>
@@ -452,7 +452,7 @@
   </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"not found"</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
-<p>Error responses have a JSON body with a <code>status</code> property and, in most cases, a <code>message</code> describing the error.</p>
+<p>Error responses have a JSON body with a <code>status</code> property and, in most cases, a <code>message</code> describing the error. Some errors also have a <code>code</code> property, a string identifying the reason for the error that a program can act on; the endpoints that give one say so.</p>
 <h2 id='lists-and-paging'>Lists and paging</h2>
 <blockquote>
 <p>Example request for the first page of 100 projects:</p>
@@ -1072,7 +1072,7 @@ and projects created through the API all support attaching arbitrary data to the
   </span><span class="p">}</span><span class="w">
 </span><span class="p">]</span><span class="w">
 </span></code></pre></div>
-<p>Gets the fields on the farms the user has access to, and a list of the processed projects related to each field. The list is <a href="#lists-and-paging">paged</a>.</p>
+<p>Gets the fields on the farms the user has access to, and a list of the processed projects related to each field. Each project has the same fields as in the <a href="#get-projects">projects list</a>. The list is <a href="#lists-and-paging">paged</a>.</p>
 <h3 id='http-request-12'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v1/fields</code></p>
 <h3 id='parameters-9'>Parameters</h3>
@@ -1187,20 +1187,13 @@ and projects created through the API all support attaching arbitrary data to the
 <blockquote>
 <p>Example response:</p>
 </blockquote>
-<div class="highlight"><pre class="highlight json tab-json"><code><span class="w">  </span><span class="p">{</span><span class="w">
-    </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"project_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">142</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"project_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/142/photos/upload"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"imagery_upload_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="nl">"url"</span><span class="p">:</span><span class="s2">"https://solvi-projects-dev.s3.eu-west-1.amazonaws.com"</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"fields"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-        </span><span class="p">[</span><span class="err">...</span><span class="p">]</span><span class="w">
-      </span><span class="p">},</span><span class="w">
-      </span><span class="nl">"key_prefix"</span><span class="p">:</span><span class="s2">"uploads/26c1ce11-c9bf-4825-821c-72e9f600a6cf/originals/"</span><span class="w">
-    </span><span class="p">},</span><span class="w">
-  </span><span class="p">}</span><span class="w">
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"project_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">142</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"project_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/142/resume"</span><span class="w">
+</span><span class="p">}</span><span class="w">
 </span></code></pre></div>
-<p>This endpoint creates a new project which is required before imagery upload. In response, you will receive URL to upload-page for the newly created project where the user can be redirected.</p>
+<p>This endpoint creates a new project which is required before imagery upload. In response, you will receive URL to upload-page for the newly created project where the user can be redirected. The response is <code>201 Created</code>.</p>
 
 <p>There are two <em>types</em> of projects: <code>overlapping</code> (the default) and <code>stitched</code>:</p>
 
@@ -1220,7 +1213,7 @@ and projects created through the API all support attaching arbitrary data to the
 
 <p>Optionally, a project can be created with a so-called <em>webhook</em> that will be called every time the status of the project changes. This makes it possible for integration to for example react when a project finishes processing, without having to use polling to check the project&#39;s status. To add a webhook, specify the URL to be called with the <code>status_webhook</code> parameter. See the section on <a href="#webhooks">webhooks</a> for details.</p>
 
-<p>The project&#39;s crop, survey date and altitude, data which will be displayed in Solvi&#39;s UI, can also be submitted.</p>
+<p>The project&#39;s crop, survey date, altitude and notes, data which will be displayed in Solvi&#39;s UI, can also be submitted. A <code>notes</code> value that is not a string or <code>null</code> gives a <code>400</code> response.</p>
 <h3 id='http-request-16'>HTTP Request</h3>
 <p><code>POST https://api.solvi.ag/v1/projects</code></p>
 <h3 id='parameters-11'>Parameters</h3>
@@ -1244,12 +1237,12 @@ and projects created through the API all support attaching arbitrary data to the
 <tr>
 <td>field_name</td>
 <td></td>
-<td>Name of the the field</td>
+<td>Name of the field</td>
 </tr>
 <tr>
 <td>field_geom</td>
 <td>optional</td>
-<td>Boundaries of the field as a polygon in <a href="https://geojson.org/geojson-spec.html#introduction">GeoJSON format</a> and EPSG:4326 coordinate system(lonlat)</td>
+<td>Boundaries of the field as a polygon in <a href="https://geojson.org/geojson-spec.html#introduction">GeoJSON format</a> and EPSG:4326 coordinate system (lonlat)</td>
 </tr>
 <tr>
 <td>status_webhook</td>
@@ -1275,6 +1268,11 @@ and projects created through the API all support attaching arbitrary data to the
 <td>altitude</td>
 <td>optional</td>
 <td>Altitude the imagery was taken from in meters</td>
+</tr>
+<tr>
+<td>notes</td>
+<td>optional</td>
+<td>Free-text notes on the project; leading and trailing whitespace is removed</td>
 </tr>
 <tr>
 <td>metadata</td>
@@ -1326,13 +1324,18 @@ and projects created through the API all support attaching arbitrary data to the
 <td>Altitude the imagery was taken from in meters</td>
 </tr>
 <tr>
+<td>notes</td>
+<td>optional</td>
+<td>Free-text notes on the project; leading and trailing whitespace is removed; an empty or blank string, or <code>null</code>, removes the notes</td>
+</tr>
+<tr>
 <td>metadata</td>
 <td>optional</td>
 <td>Optional arbitrary metadata</td>
 </tr>
 </tbody></table>
 
-<p>This endpoint allows updating survey date, crop, altitude and metadata for a project, whatever its status. Only the parameters included in the request are changed. If the user is not allowed to edit the project, the response is <code>404</code>.</p>
+<p>This endpoint allows updating survey date, crop, altitude, notes and metadata for a project, whatever its status. Only the parameters included in the request are changed. If the user is not allowed to edit the project, the response is <code>404</code>. A <code>notes</code> value that is not a string or <code>null</code> gives a <code>400</code> response.</p>
 <h2 id='delete-project'>Delete project</h2>
 <blockquote>
 <p>Example request:</p>
@@ -1633,6 +1636,7 @@ retrieved from the example above:</p>
     </span><span class="nl">"resolution"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0213</span><span class="p">,</span><span class="w">
     </span><span class="nl">"zonal_statistics"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"crop"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wheat"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hail damage in the north corner"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"relative_altitude"</span><span class="p">:</span><span class="w"> </span><span class="mf">99.9</span><span class="p">,</span><span class="w">
     </span><span class="nl">"absolute_altitude"</span><span class="p">:</span><span class="w"> </span><span class="mf">95.443</span><span class="p">,</span><span class="w">
     </span><span class="nl">"extent"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -1775,6 +1779,10 @@ retrieved from the example above:</p>
 <td>zonal_statistics</td>
 <td><code>true</code> when the project has zonal statistics, otherwise <code>false</code></td>
 </tr>
+<tr>
+<td>notes</td>
+<td>Free-text notes on the project, as a non-empty string; omitted when the project has no notes</td>
+</tr>
 </tbody></table>
 <h2 id='project-outputs'>Project outputs</h2>
 <blockquote>
@@ -1846,7 +1854,7 @@ retrieved from the example above:</p>
   <span class="s1">'https://api.solvi.ag/v1/projects/&lt;project-id&gt;/tiles/&lt;type&gt;
 </span></code></pre></div>
 <blockquote>
-<p>Example response:</p>
+<p>Example response for <code>ortho</code> and <code>dem</code>:</p>
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://ts2.solvi.nu/.../results/ortho.tiff/rgb/rgb/tile/{z}/{x}/{y}.png?token=..."</span><span class="p">,</span><span class="w">
@@ -1860,6 +1868,20 @@ retrieved from the example above:</p>
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
+<blockquote>
+<p>Example response for <code>plant_counts</code>:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://ts2.solvi.nu/.../plant_counts/.../tile/{z}/{x}/{y}.png?token=..."</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tileset/plant_counts"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"number_plants"</span><span class="p">:</span><span class="w"> </span><span class="mi">24918</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"number_missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">142</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"classes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"corn/-/-"</span><span class="p">:</span><span class="w"> </span><span class="mi">24918</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">142</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
 <p>This endpoint retrieves a tile template URL, suitable for use with popular map clients like <a href="https://openlayers.org/">OpenLayers</a> or <a href="https://leafletjs.com/">Leaflet</a>. The URLs are temporary, with a lifetime of at least 48 hours.</p>
 
 <p>Note that all types are not necessarily available for all projects. Requesting a tile type that is not available will give a HTTP 404 response.</p>
@@ -1867,7 +1889,11 @@ retrieved from the example above:</p>
 <p>For <code>ortho</code> and <code>dem</code> tiles (when response <code>type</code> is <code>&quot;tileset/orthomosaic</code>), geographic bounds are returned in the <code>bounds</code> property, and the native
 resolution (meters/pixel) is given by <code>resolution</code>.</p>
 
-<p>For <code>plant_counts</code> (when response <code>type</code> is <code>&quot;tileset/plant_counts</code>), <code>number_plants</code> and <code>number_missing</code> give totals for the detected plants.</p>
+<p>For <code>plant_counts</code> (when response <code>type</code> is <code>&quot;tileset/plant_counts</code>), <code>number_plants</code> is the number of detected plants and <code>number_missing</code> the number of gaps where a plant was expected but none was found. <code>number_plants</code> does not include the missing plants.</p>
+
+<p>The <code>classes</code> property maps each class the detection found to its number of features. The class names come from the model the detection was run with, so they vary between projects: a maize detection may report <code>&quot;corn/-/-&quot;</code>, for example. Gaps are reported under the <code>missing</code> class, which is present only when the detection found any; <code>number_missing</code> is its count.</p>
+
+<p>The tiles draw every detected class in red, and missing plants in yellow behind them, matching how plant counts look in the Solvi web app.</p>
 <h3 id='http-request-24'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v1/projects/&lt;project-id&gt;/tiles/&lt;type&gt;</code></p>
 <h3 id='parameters-18'>Parameters</h3>
@@ -2486,6 +2512,14 @@ Location: https://api.solvi.ag/v2/tasks/3f0c1d6e2a9b4c8d7e6f5a4b3c2d1e0f9a8b7c6d
 
 <p>Unknown indices, indices that can&#39;t be calculated for the project, and plant count statistics for a project without published plant counts result in a <code>400 Bad request</code> response, and nothing is saved. A request without any of the three parameters is also answered with <code>400 Bad request</code>.</p>
 
+<p>If the statistics can&#39;t be calculated for the zones, the task fails with the error code <code>invalid_request</code>, and its <code>message</code> says why:</p>
+
+<ul>
+<li><code>The zones do not cover any of the project&#39;s data</code></li>
+<li><code>The project has no data to calculate the statistics from</code></li>
+<li><code>The statistics could not be calculated for these zones</code>, for any other reason</li>
+</ul>
+
 <p>If the project&#39;s zones are changed, for example on Solvi&#39;s web site, while the task is running, the task fails with the error code <code>conflict</code> and its statistics are not saved.</p>
 
 <p>A <code>404 Not found</code> is returned if the project does not exist, or the user is not allowed to edit it.</p>
@@ -2597,6 +2631,44 @@ Location: https://api.solvi.ag/v2/tasks/3f0c1d6e2a9b4c8d7e6f5a4b3c2d1e0f9a8b7c6d
 <p>For projects with published plant counts, plant count statistics can also be calculated by the optional parameter <code>extra_data</code>, which in this case should be set to <code>{&quot;plant_counts&quot;: true}</code>.</p>
 
 <p>The endpoint responds with a GeoJSON FeatureCollection with the same geometries that were provided, but with properties added for the calculated statistics (if any). This response is also saved with the project, and can be viewed on Solvi&#39;s web site, and also later fetched with the GET endpoint below.</p>
+
+<blockquote>
+<p>Example response when the zones do not overlap the project&#39;s data:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight plaintext"><code>HTTP/1.1 404 Not Found
+</code></pre></div><div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"not found"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The zones do not cover any of the project's data"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"empty_layer"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>If the statistics can&#39;t be calculated for the zones, nothing is saved, and the <a href="#http-response-codes">error response</a> has a <code>code</code> saying why:</p>
+
+<table><thead>
+<tr>
+<th>Status</th>
+<th><code>code</code></th>
+<th><code>message</code></th>
+</tr>
+</thead><tbody>
+<tr>
+<td><code>404 Not found</code></td>
+<td><code>empty_layer</code></td>
+<td>The zones do not cover any of the project&#39;s data</td>
+</tr>
+<tr>
+<td><code>404 Not found</code></td>
+<td><code>missing_dataset</code></td>
+<td>The project has no data to calculate the statistics from</td>
+</tr>
+<tr>
+<td><code>400 Bad request</code></td>
+<td>another code, for example <code>bad_request</code></td>
+<td>The statistics could not be calculated for these zones</td>
+</tr>
+</tbody></table>
+
+<p>A <code>404 Not found</code> without a <code>code</code> means the project does not exist, or the user is not allowed to edit it.</p>
 
 <p>At most 10000 zones can be posted in one request. The request is answered when the statistics have been calculated, which for large projects or many zones can take a long time: if the calculation does not finish within 55 minutes, a <code>504 Gateway Timeout</code> is returned. A user can have at most two requests to this endpoint running at the same time; a third gets a <code>429 Too Many Requests</code> response with a <code>Retry-After</code> header, giving the number of seconds to wait before trying again.</p>
 <h3 id='http-request-33'>HTTP Request</h3>
