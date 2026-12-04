@@ -691,7 +691,7 @@ curl -X POST
 }
 ```
 
-This endpoint creates a new project which is required before imagery upload. In response, you will receive URL to upload-page for the newly created project where the user can be redirected.
+This endpoint creates a new project which is required before imagery upload. In response, you will receive URL to upload-page for the newly created project where the user can be redirected. The response is `201 Created`.
 
 There are two _types_ of projects: `overlapping` (the default) and `stitched`:
 
