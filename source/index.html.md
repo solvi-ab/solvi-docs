@@ -577,7 +577,7 @@ curl -X GET
 ]
 ```
 
-Gets the fields on the farms the user has access to, and a list of the processed projects related to each field. The list is [paged](#lists-and-paging).
+Gets the fields on the farms the user has access to, and a list of the processed projects related to each field. Each project has the same fields as in the [projects list](#get-projects). The list is [paged](#lists-and-paging).
 
 ### HTTP Request
 
@@ -714,7 +714,7 @@ Fields can be either be:
 
 Optionally, a project can be created with a so-called _webhook_ that will be called every time the status of the project changes. This makes it possible for integration to for example react when a project finishes processing, without having to use polling to check the project's status. To add a webhook, specify the URL to be called with the `status_webhook` parameter. See the section on [webhooks](#webhooks) for details.
 
-The project's crop, survey date and altitude, data which will be displayed in Solvi's UI, can also be submitted.
+The project's crop, survey date, altitude and notes, data which will be displayed in Solvi's UI, can also be submitted. A `notes` value that is not a string or `null` gives a `400` response.
 
 ### HTTP Request
 
@@ -726,13 +726,14 @@ The project's crop, survey date and altitude, data which will be displayed in So
 | -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | type           | optional | The type of imagery for this project: `overlapping` or `stitched`; default is `overlapping`                                                          |
 | field_id       |          | Solvi field id as returned from [Fields API](#fields)                                                                                                |
-| field_name     |          | Name of the the field                                                                                                                                |
-| field_geom     | optional | Boundaries of the field as a polygon in [GeoJSON format](https://geojson.org/geojson-spec.html#introduction) and EPSG:4326 coordinate system(lonlat) |
+| field_name     |          | Name of the field                                                                                                                                    |
+| field_geom     | optional | Boundaries of the field as a polygon in [GeoJSON format](https://geojson.org/geojson-spec.html#introduction) and EPSG:4326 coordinate system (lonlat) |
 | status_webhook | optional | A URL to be called when the project's status changes                                                                                                 |
 | webhook_secret | optional | A token to use to sign webhook requests, see [webhooks](#webhooks) for details                                                                       |
 | survey_date    | optional | Date survey was conducted, formatted as YYYY-MM-DD                                                                                                   |
 | crop           | optional | The documented crop; free form string                                                                                                                |
 | altitude       | optional | Altitude the imagery was taken from in meters                                                                                                        |
+| notes          | optional | Free-text notes on the project; leading and trailing whitespace is removed                                                                           |
 | metadata       | optional | Optional arbitrary metadata                                                                                                                          |
 
 ## Update project data
@@ -763,14 +764,15 @@ curl -X PUT
 
 ### Parameters
 
-| Parameter   |          | Description                                        |
-| ----------- | -------- | -------------------------------------------------- |
-| survey_date | optional | Date survey was conducted, formatted as YYYY-MM-DD |
-| crop        | optional | The documented crop; free form string              |
-| altitude    | optional | Altitude the imagery was taken from in meters      |
-| metadata    | optional | Optional arbitrary metadata                        |
+| Parameter   |          | Description                                                                                                                        |
+| ----------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| survey_date | optional | Date survey was conducted, formatted as YYYY-MM-DD                                                                                 |
+| crop        | optional | The documented crop; free form string                                                                                              |
+| altitude    | optional | Altitude the imagery was taken from in meters                                                                                      |
+| notes       | optional | Free-text notes on the project; leading and trailing whitespace is removed; an empty or blank string, or `null`, removes the notes |
+| metadata    | optional | Optional arbitrary metadata                                                                                                        |
 
-This endpoint allows updating survey date, crop, altitude and metadata for a project, whatever its status. Only the parameters included in the request are changed. If the user is not allowed to edit the project, the response is `404`.
+This endpoint allows updating survey date, crop, altitude, notes and metadata for a project, whatever its status. Only the parameters included in the request are changed. If the user is not allowed to edit the project, the response is `404`. A `notes` value that is not a string or `null` gives a `400` response.
 
 ## Delete project
 
@@ -1078,6 +1080,7 @@ curl -X GET
     "resolution": 0.0213,
     "zonal_statistics": true,
     "crop": "Wheat",
+    "notes": "Hail damage in the north corner",
     "relative_altitude": 99.9,
     "absolute_altitude": 95.443,
     "extent": {
@@ -1159,6 +1162,7 @@ These fields of a project need more explanation than the example gives:
 | camera           | The camera model the imagery was captured with; omitted when unknown                                                             |
 | resolution       | The orthomosaic's ground sample distance in meters per pixel, as a number, for example `0.0213`; omitted when unknown            |
 | zonal_statistics | `true` when the project has zonal statistics, otherwise `false`                                                                  |
+| notes            | Free-text notes on the project, as a non-empty string; omitted when the project has no notes                                     |
 
 ## Project outputs
 
