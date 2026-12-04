@@ -25,7 +25,7 @@ Like any REST API, Solvi's API indicates the result of a request through the HTT
   - `200` is used for `GET`, `PUT` and `DELETE` requests
   - `201` is returned after successfully creating a new entity from a `POST` request
   - `202` is returned when a `POST` request has started an asynchronous [task](#tasks); the response's `Location` header is the URL of the task
-- An _invalid request_ is indictaed by a `4xx` status:
+- An _invalid request_ is indicated by a `4xx` status:
   - `400` is used to indicate the parameters were invalid
   - `404` if the requested resource does not exist, or the user does not have access to it
   - `402` if the account does not have enough quota
@@ -33,7 +33,7 @@ Like any REST API, Solvi's API indicates the result of a request through the HTT
   - `409` if the request conflicts with the resource's current state, for example deleting a field that still has projects
   - `429` if the user has too many requests or tasks running at the same time; the `Retry-After` header gives the number of seconds to wait before trying again
 - `302` is used if the request was not properly authenticated (this will likely change in the future)
-- `5xx` means an internal error occurred: please contact support since this indicates a
+- `5xx` means an internal error occurred: please contact support, since this indicates a fault in Solvi rather than a problem with the request
 
 > Example error response:
 
