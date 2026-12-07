@@ -1817,8 +1817,8 @@ retrieved from the example above:</p>
     </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9999/thumbnail.png"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
       </span><span class="nl">"thumbnail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9999/thumbnail.png"</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"ortho"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://solvi-projects.s3.eu-west-1.amazonaws.com/uploads/ed12e5f6-b6c9-4df8-9522-1dbc29be854b/results/ortho.tiff?..."</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"dem"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://solvi-projects-dev.s3.eu-west-1.amazonaws.com/uploads/ed12e5f6-b6c9-4df8-9522-1dbc29be854b/results/dem.tiff?..."</span><span class="w">
+      </span><span class="nl">"ortho"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.solvi.ag/v1/projects/9999/resources/ortho"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"dem"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.solvi.ag/v1/projects/9999/resources/dem"</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
     </span><span class="nl">"camera"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FC6310"</span><span class="p">,</span><span class="w">
@@ -1828,7 +1828,7 @@ retrieved from the example above:</p>
 </span></code></pre></div>
 <p>This endpoint retrieves projects created by the user or shared with the user by others. The project has the same fields as in the <a href="#get-projects">projects list</a>, plus <code>resources</code>.</p>
 
-<p>The included <code>resources</code> are URLs that can be used to fetch the project outputs. These resource URLs are temporary, with a lifetime of 15 minutes before they expire.</p>
+<p>The included <code>resources</code> are URLs that can be used to fetch the project outputs. They are only included when the project has been processed successfully, and <code>ortho</code> and <code>dem</code> are only present when the project has that output. <code>ortho</code> and <code>dem</code> are API endpoints that need the same authentication as other requests: the response is a <code>302 Found</code> redirect to a freshly signed S3 URL of the file, valid for 15 minutes. The <code>ortho</code> and <code>dem</code> URLs themselves do not expire, so request them again to get a new signed URL. Follow the redirect, but do not send the <code>Authorization</code> header to the S3 host: S3 rejects a signed URL that also carries one, and the header would expose the API token to a host that has no need for it. curl 7.58.0 and later drop the header on a redirect to another host, so <code>curl -L</code> is fine; do not use <code>--location-trusted</code>, which forwards it. A client that cannot guarantee the header is dropped should read the <code>Location</code> header of the <code>302</code> response and request that URL with no headers.</p>
 <h3 id='http-request-23'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v1/projects/&lt;project_id&gt;</code></p>
 <h3 id='parameters-17'>Parameters</h3>
