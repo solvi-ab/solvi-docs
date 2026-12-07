@@ -1192,8 +1192,8 @@ curl -X GET
     "thumbnail_url": "https://app.solvi.ag/projects/9999/thumbnail.png",
     "resources": {
       "thumbnail": "https://app.solvi.ag/projects/9999/thumbnail.png",
-      "ortho": "https://solvi-projects.s3.eu-west-1.amazonaws.com/uploads/ed12e5f6-b6c9-4df8-9522-1dbc29be854b/results/ortho.tiff?...",
-      "dem": "https://solvi-projects-dev.s3.eu-west-1.amazonaws.com/uploads/ed12e5f6-b6c9-4df8-9522-1dbc29be854b/results/dem.tiff?..."
+      "ortho": "https://api.solvi.ag/v1/projects/9999/resources/ortho",
+      "dem": "https://api.solvi.ag/v1/projects/9999/resources/dem"
     },
     "metadata": null,
     "camera": "FC6310",
@@ -1204,7 +1204,7 @@ curl -X GET
 
 This endpoint retrieves projects created by the user or shared with the user by others. The project has the same fields as in the [projects list](#get-projects), plus `resources`.
 
-The included `resources` are URLs that can be used to fetch the project outputs. These resource URLs are temporary, with a lifetime of 15 minutes before they expire.
+The included `resources` are URLs that can be used to fetch the project outputs. They are only included when the project has been processed successfully, and `ortho` and `dem` are only present when the project has that output. `ortho` and `dem` are API endpoints that need the same authentication as other requests: the response is a `302 Found` redirect to a freshly signed S3 URL of the file, valid for 15 minutes. The `ortho` and `dem` URLs themselves do not expire, so request them again to get a new signed URL. Follow the redirect, but do not send the `Authorization` header to the S3 host: S3 rejects a signed URL that also carries one, and the header would expose the API token to a host that has no need for it. curl 7.58.0 and later drop the header on a redirect to another host, so `curl -L` is fine; do not use `--location-trusted`, which forwards it. A client that cannot guarantee the header is dropped should read the `Location` header of the `302` response and request that URL with no headers.
 
 ### HTTP Request
 
