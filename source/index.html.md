@@ -556,7 +556,7 @@ curl -X GET
         "survey_date": "2018-02-26T14:19:36.000Z",
         "upload_date": "2018-02-27T12:45:05.556Z",
         "url": "https://app.solvi.ag/projects/1291",
-        "thumbnail_url": "https://app.solvi.ag/projects/1291/thumbnail.png",
+        "thumbnail_url": "https://api.solvi.ag/v1/projects/1291/thumbnail",
         "metadata": null,
         "camera": "FC6310",
         "resolution": 0.0213,
@@ -1065,7 +1065,7 @@ curl -X GET
     "survey_date": "2018-06-25T19:19:27.000Z",
     "upload_date": "2018-06-25T20:50:14.870Z",
     "url": "https://app.solvi.ag/projects/9999",
-    "thumbnail_url": "https://app.solvi.ag/projects/9999/thumbnail.png",
+    "thumbnail_url": "https://api.solvi.ag/v1/projects/9999/thumbnail",
     "metadata": null,
     "number_images": 322,
     "bands": "rgb",
@@ -1114,7 +1114,7 @@ curl -X GET
     "survey_date": "2018-07-02T10:12:44.000Z",
     "upload_date": "2018-07-02T11:03:51.214Z",
     "url": "https://app.solvi.ag/projects/9998/resume",
-    "thumbnail_url": "https://app.solvi.ag/projects/9998/thumbnail.png",
+    "thumbnail_url": "https://api.solvi.ag/v1/projects/9998/thumbnail",
     "metadata": null,
     "number_images": 0,
     "bands": null,
@@ -1155,6 +1155,7 @@ These fields of a project need more explanation than the example gives:
 | camera           | The camera model the imagery was captured with; omitted when unknown                                                             |
 | resolution       | The orthomosaic's ground sample distance in meters per pixel, as a number, for example `0.0213`; omitted when unknown            |
 | zonal_statistics | `true` when the project has zonal statistics, otherwise `false`                                                                  |
+| thumbnail_url    | The [project thumbnail](#project-thumbnail) endpoint for this project                                                            |
 | notes            | Free-text notes on the project, as a non-empty string; omitted when the project has no notes                                     |
 
 ## Project outputs
@@ -1189,9 +1190,9 @@ curl -X GET
     "survey_date": "2018-06-25T19:19:27.000Z",
     "upload_date": "2018-06-25T20:50:14.870Z",
     "url": "https://app.solvi.ag/projects/9999",
-    "thumbnail_url": "https://app.solvi.ag/projects/9999/thumbnail.png",
+    "thumbnail_url": "https://api.solvi.ag/v1/projects/9999/thumbnail",
     "resources": {
-      "thumbnail": "https://app.solvi.ag/projects/9999/thumbnail.png",
+      "thumbnail": "https://api.solvi.ag/v1/projects/9999/thumbnail",
       "ortho": "https://api.solvi.ag/v1/projects/9999/resources/ortho",
       "dem": "https://api.solvi.ag/v1/projects/9999/resources/dem"
     },
@@ -1204,11 +1205,35 @@ curl -X GET
 
 This endpoint retrieves projects created by the user or shared with the user by others. The project has the same fields as in the [projects list](#get-projects), plus `resources`.
 
-The included `resources` are URLs that can be used to fetch the project outputs. They are only included when the project has been processed successfully, and `ortho` and `dem` are only present when the project has that output. `ortho` and `dem` are API endpoints that need the same authentication as other requests: the response is a `302 Found` redirect to a freshly signed S3 URL of the file, valid for 15 minutes. The `ortho` and `dem` URLs themselves do not expire, so request them again to get a new signed URL. Follow the redirect, but do not send the `Authorization` header to the S3 host: S3 rejects a signed URL that also carries one, and the header would expose the API token to a host that has no need for it. curl 7.58.0 and later drop the header on a redirect to another host, so `curl -L` is fine; do not use `--location-trusted`, which forwards it. A client that cannot guarantee the header is dropped should read the `Location` header of the `302` response and request that URL with no headers.
+The included `resources` are URLs that can be used to fetch the project outputs. They are only included when the project has been processed successfully, and `ortho` and `dem` are only present when the project has that output. `thumbnail` is the [project thumbnail](#project-thumbnail) endpoint. `ortho` and `dem` are API endpoints that need the same authentication as other requests: the response is a `302 Found` redirect to a freshly signed S3 URL of the file, valid for 15 minutes. The `ortho` and `dem` URLs themselves do not expire, so request them again to get a new signed URL. Follow the redirect, but do not send the `Authorization` header to the S3 host: S3 rejects a signed URL that also carries one, and the header would expose the API token to a host that has no need for it. curl 7.58.0 and later drop the header on a redirect to another host, so `curl -L` is fine; do not use `--location-trusted`, which forwards it. A client that cannot guarantee the header is dropped should read the `Location` header of the `302` response and request that URL with no headers.
 
 ### HTTP Request
 
 `GET https://api.solvi.ag/v1/projects/<project_id>`
+
+### Parameters
+
+| Parameter  |          | Description                              |
+| ---------- | -------- | ---------------------------------------- |
+| project_id | required | Project ID given when project is created |
+
+## Project thumbnail
+
+> Example request:
+
+```shell
+curl -X GET -o thumbnail.png
+  -H "Authorization: Bearer <user-jwt-token>"
+  'https://api.solvi.ag/v1/projects/<project-id>/thumbnail
+```
+
+This endpoint retrieves a small preview image of the project, the same image `thumbnail_url` names in every project response. It needs the same authentication as other requests, and answers `200 OK` with the image as `image/png`.
+
+A project that has no preview image of its own, because it has not been processed yet or its processing failed, is answered with a `302 Found` redirect to a satellite image of the area it covers. Follow the redirect to get an image in that case, as `curl -L` does. A project whose area is unknown as well is answered with `404 Not Found`.
+
+### HTTP Request
+
+`GET https://api.solvi.ag/v1/projects/<project_id>/thumbnail`
 
 ### Parameters
 
