@@ -31,7 +31,7 @@ Like any REST API, Solvi's API indicates the result of a request through the HTT
   - `402` if the account does not have enough quota
   - `403` if the authenticated user is not allowed to perform this request
   - `409` if the request conflicts with the resource's current state, for example deleting a field that still has projects
-  - `429` if the user has too many requests or tasks running at the same time; the `Retry-After` header gives the number of seconds to wait before trying again
+  - `429` if the user has too many requests or tasks running at the same time, or has reached a limit on how often a request may be repeated; the `Retry-After` header gives the number of seconds to wait before trying again
 - `302` is used if the request was not properly authenticated (this will likely change in the future)
 - `5xx` means an internal error occurred: please contact support, since this indicates a fault in Solvi rather than a problem with the request
 
