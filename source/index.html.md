@@ -31,7 +31,7 @@ Like any REST API, Solvi's API indicates the result of a request through the HTT
   - `402` if the account does not have enough quota
   - `403` if the authenticated user is not allowed to perform this request
   - `409` if the request conflicts with the resource's current state, for example deleting a field that still has projects
-  - `429` if the user has too many requests or tasks running at the same time; the `Retry-After` header gives the number of seconds to wait before trying again
+  - `429` if the user has too many requests or tasks running at the same time, or has reached a limit on how often a request may be repeated; the `Retry-After` header gives the number of seconds to wait before trying again
 - `302` is used if the request was not properly authenticated (this will likely change in the future)
 - `5xx` means an internal error occurred: please contact support, since this indicates a fault in Solvi rather than a problem with the request
 
@@ -1206,6 +1206,10 @@ This endpoint retrieves projects created by the user or shared with the user by 
 
 The included `resources` are URLs that can be used to fetch the project outputs. They are only included when the project has been processed successfully, and `ortho` and `dem` are only present when the project has that output. `ortho` and `dem` are API endpoints that need the same authentication as other requests: the response is a `302 Found` redirect to a freshly signed S3 URL of the file, valid for 15 minutes. The `ortho` and `dem` URLs themselves do not expire, so request them again to get a new signed URL. Follow the redirect, but do not send the `Authorization` header to the S3 host: S3 rejects a signed URL that also carries one, and the header would expose the API token to a host that has no need for it. curl 7.58.0 and later drop the header on a redirect to another host, so `curl -L` is fine; do not use `--location-trusted`, which forwards it. A client that cannot guarantee the header is dropped should read the `Location` header of the `302` response and request that URL with no headers.
 
+<aside class="warning">The <code>ortho</code> and <code>dem</code> resource endpoints are deprecated and stop working on 1 August 2027. Use the <a href="#raster-exports">raster exports</a> instead: an export is quoted and charged, runs as a task, and can crop, reproject and rescale the raster rather than only serving all of it. Responses from the resource endpoints carry the <code>Deprecation</code> and <code>Sunset</code> headers (RFC 9745 and RFC 8594). <code>thumbnail</code> is not deprecated and is unaffected.</aside>
+
+Downloads through `ortho` and `dem` are limited. Each project's `ortho` may be downloaded twice in any 30 day period, and its `dem` twice, counted per user however the request authenticates: an API key and a user-specific token for the same user share one allowance. Beyond that the endpoint answers `429 Too Many Requests`, with a `Retry-After` header giving the seconds until the next download is allowed. A request that produces no download, such as one for a resource the project does not have, does not count towards the limit. Use the [raster exports](#raster-exports) to fetch a project's raster more often than the limit allows.
+
 ### HTTP Request
 
 `GET https://api.solvi.ag/v1/projects/<project_id>`
@@ -1864,7 +1868,7 @@ At least one of the parameters must be given.
 
 ## Creating and calculating statistics for zones (deprecated)
 
-<aside class="warning">This endpoint is deprecated and stops working on 1 June 2027. Use <a href="#calculating-statistics-for-zones">POST /v2/projects/&lt;project-id&gt;/zonal_statistics</a> instead, which calculates the statistics in a task rather than keeping the request open. Responses from this endpoint carry the <code>Deprecation</code> and <code>Sunset</code> headers (RFC 9745 and RFC 8594).</aside>
+<aside class="warning">This endpoint is deprecated and stops working on 1 August 2027. Use <a href="#calculating-statistics-for-zones">POST /v2/projects/&lt;project-id&gt;/zonal_statistics</a> instead, which calculates the statistics in a task rather than keeping the request open. Responses from this endpoint carry the <code>Deprecation</code> and <code>Sunset</code> headers (RFC 9745 and RFC 8594).</aside>
 
 > Example request:
 
