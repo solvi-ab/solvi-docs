@@ -1165,7 +1165,7 @@ These fields of a project need more explanation than the example gives:
 ```shell
 curl -X GET
   -H "Authorization: Bearer <user-jwt-token>"
-  'https://api.solvi.ag/v1/projects/<project-id>
+  "https://api.solvi.ag/v1/projects/<project-id>"
 ```
 
 > Example response:
@@ -1222,14 +1222,14 @@ The included `resources` are URLs that can be used to fetch the project outputs.
 > Example request:
 
 ```shell
-curl -X GET -o thumbnail.png
+curl -X GET -L -o thumbnail.png
   -H "Authorization: Bearer <user-jwt-token>"
-  'https://api.solvi.ag/v1/projects/<project-id>/thumbnail
+  "https://api.solvi.ag/v1/projects/<project-id>/thumbnail"
 ```
 
 This endpoint retrieves a small preview image of the project, the same image `thumbnail_url` names in every project response. It needs the same authentication as other requests, and answers `200 OK` with the image as `image/png`.
 
-A project that has no preview image of its own, because it has not been processed yet or its processing failed, is answered with a `302 Found` redirect to a satellite image of the area it covers. Follow the redirect to get an image in that case, as `curl -L` does. A project whose area is unknown as well is answered with `404 Not Found`.
+A project that has no preview image of its own, because it has not been processed yet or its processing failed, is answered with a `302 Found` redirect to a satellite image of the area it covers. Follow the redirect to get an image in that case, as `curl -L` does, but do not forward the `Authorization` header to the host it points at, for the reasons given under [project outputs](#project-outputs). A project whose area is unknown as well is answered with `404 Not Found`.
 
 ### HTTP Request
 
@@ -1248,7 +1248,7 @@ A project that has no preview image of its own, because it has not been processe
 ```shell
 curl -X GET
   -H "Authorization: Bearer <user-jwt-token>"
-  'https://api.solvi.ag/v1/projects/<project-id>/tiles/<type>
+  "https://api.solvi.ag/v1/projects/<project-id>/tiles/<type>"
 ```
 
 > Example response for `ortho` and `dem`:
