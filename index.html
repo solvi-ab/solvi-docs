@@ -330,6 +330,9 @@
                     <a href="#project-outputs" class="toc-h2 toc-link" data-title="Projects">Project outputs</a>
                   </li>
                   <li>
+                    <a href="#project-thumbnail" class="toc-h2 toc-link" data-title="Projects">Project thumbnail</a>
+                  </li>
+                  <li>
                     <a href="#project-tiled-imagery" class="toc-h2 toc-link" data-title="Projects">Project tiled imagery</a>
                   </li>
                   <li>
@@ -438,7 +441,7 @@
 <li><code>402</code> if the account does not have enough quota</li>
 <li><code>403</code> if the authenticated user is not allowed to perform this request</li>
 <li><code>409</code> if the request conflicts with the resource&#39;s current state, for example deleting a field that still has projects</li>
-<li><code>429</code> if the user has too many requests or tasks running at the same time; the <code>Retry-After</code> header gives the number of seconds to wait before trying again</li>
+<li><code>429</code> if the user has too many requests or tasks running at the same time, or has reached a limit on how often a request may be repeated; the <code>Retry-After</code> header gives the number of seconds to wait before trying again</li>
 </ul></li>
 <li><code>302</code> is used if the request was not properly authenticated (this will likely change in the future)</li>
 <li><code>5xx</code> means an internal error occurred: please contact support, since this indicates a fault in Solvi rather than a problem with the request</li>
@@ -1052,7 +1055,7 @@ and projects created through the API all support attaching arbitrary data to the
         </span><span class="nl">"survey_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-02-26T14:19:36.000Z"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"upload_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-02-27T12:45:05.556Z"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/1291"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/1291/thumbnail.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.solvi.ag/v1/projects/1291/thumbnail"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"camera"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FC6310"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"resolution"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0213</span><span class="p">,</span><span class="w">
@@ -1628,7 +1631,7 @@ retrieved from the example above:</p>
     </span><span class="nl">"survey_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-25T19:19:27.000Z"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"upload_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-25T20:50:14.870Z"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9999"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9999/thumbnail.png"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.solvi.ag/v1/projects/9999/thumbnail"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
     </span><span class="nl">"number_images"</span><span class="p">:</span><span class="w"> </span><span class="mi">322</span><span class="p">,</span><span class="w">
     </span><span class="nl">"bands"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rgb"</span><span class="p">,</span><span class="w">
@@ -1677,7 +1680,7 @@ retrieved from the example above:</p>
     </span><span class="nl">"survey_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-07-02T10:12:44.000Z"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"upload_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-07-02T11:03:51.214Z"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9998/resume"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9998/thumbnail.png"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.solvi.ag/v1/projects/9998/thumbnail"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
     </span><span class="nl">"number_images"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="nl">"bands"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -1780,6 +1783,10 @@ retrieved from the example above:</p>
 <td><code>true</code> when the project has zonal statistics, otherwise <code>false</code></td>
 </tr>
 <tr>
+<td>thumbnail_url</td>
+<td>The <a href="#project-thumbnail">project thumbnail</a> endpoint for this project</td>
+</tr>
+<tr>
 <td>notes</td>
 <td>Free-text notes on the project, as a non-empty string; omitted when the project has no notes</td>
 </tr>
@@ -1790,8 +1797,8 @@ retrieved from the example above:</p>
 </blockquote>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> GET
   <span class="nt">-H</span> <span class="s2">"Authorization: Bearer &lt;user-jwt-token&gt;"</span>
-  <span class="s1">'https://api.solvi.ag/v1/projects/&lt;project-id&gt;
-</span></code></pre></div>
+  <span class="s2">"https://api.solvi.ag/v1/projects/&lt;project-id&gt;"</span>
+</code></pre></div>
 <blockquote>
 <p>Example response:</p>
 </blockquote>
@@ -1814,9 +1821,9 @@ retrieved from the example above:</p>
     </span><span class="nl">"survey_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-25T19:19:27.000Z"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"upload_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-25T20:50:14.870Z"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9999"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9999/thumbnail.png"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"thumbnail_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.solvi.ag/v1/projects/9999/thumbnail"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="nl">"thumbnail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.solvi.ag/projects/9999/thumbnail.png"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"thumbnail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.solvi.ag/v1/projects/9999/thumbnail"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"ortho"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.solvi.ag/v1/projects/9999/resources/ortho"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"dem"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.solvi.ag/v1/projects/9999/resources/dem"</span><span class="w">
     </span><span class="p">},</span><span class="w">
@@ -1828,10 +1835,41 @@ retrieved from the example above:</p>
 </span></code></pre></div>
 <p>This endpoint retrieves projects created by the user or shared with the user by others. The project has the same fields as in the <a href="#get-projects">projects list</a>, plus <code>resources</code>.</p>
 
-<p>The included <code>resources</code> are URLs that can be used to fetch the project outputs. They are only included when the project has been processed successfully, and <code>ortho</code> and <code>dem</code> are only present when the project has that output. <code>ortho</code> and <code>dem</code> are API endpoints that need the same authentication as other requests: the response is a <code>302 Found</code> redirect to a freshly signed S3 URL of the file, valid for 15 minutes. The <code>ortho</code> and <code>dem</code> URLs themselves do not expire, so request them again to get a new signed URL. Follow the redirect, but do not send the <code>Authorization</code> header to the S3 host: S3 rejects a signed URL that also carries one, and the header would expose the API token to a host that has no need for it. curl 7.58.0 and later drop the header on a redirect to another host, so <code>curl -L</code> is fine; do not use <code>--location-trusted</code>, which forwards it. A client that cannot guarantee the header is dropped should read the <code>Location</code> header of the <code>302</code> response and request that URL with no headers.</p>
+<p>The included <code>resources</code> are URLs that can be used to fetch the project outputs. They are only included when the project has been processed successfully, and <code>ortho</code> and <code>dem</code> are only present when the project has that output. <code>thumbnail</code> is the <a href="#project-thumbnail">project thumbnail</a> endpoint. <code>ortho</code> and <code>dem</code> are API endpoints that need the same authentication as other requests: the response is a <code>302 Found</code> redirect to a freshly signed S3 URL of the file, valid for 15 minutes. The <code>ortho</code> and <code>dem</code> URLs themselves do not expire, so request them again to get a new signed URL. Follow the redirect, but do not send the <code>Authorization</code> header to the S3 host: S3 rejects a signed URL that also carries one, and the header would expose the API token to a host that has no need for it. curl 7.58.0 and later drop the header on a redirect to another host, so <code>curl -L</code> is fine; do not use <code>--location-trusted</code>, which forwards it. A client that cannot guarantee the header is dropped should read the <code>Location</code> header of the <code>302</code> response and request that URL with no headers.</p>
+
+<aside class="warning">The <code>ortho</code> and <code>dem</code> resource endpoints are deprecated and stop working on 1 August 2027. Use the <a href="#raster-exports">raster exports</a> instead: an export is quoted and charged, runs as a task, and can crop, reproject and rescale the raster rather than only serving all of it. Responses from the resource endpoints carry the <code>Deprecation</code> and <code>Sunset</code> headers (RFC 9745 and RFC 8594). <code>thumbnail</code> is not deprecated and is unaffected.</aside>
+
+<p>Downloads through <code>ortho</code> and <code>dem</code> are limited. Each project&#39;s <code>ortho</code> may be downloaded twice in any 30 day period, and its <code>dem</code> twice, counted per user however the request authenticates: an API key and a user-specific token for the same user share one allowance. Beyond that the endpoint answers <code>429 Too Many Requests</code>, with a <code>Retry-After</code> header giving the seconds until the next download is allowed. A request that produces no download, such as one for a resource the project does not have, does not count towards the limit. Use the <a href="#raster-exports">raster exports</a> to fetch a project&#39;s raster more often than the limit allows.</p>
 <h3 id='http-request-23'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v1/projects/&lt;project_id&gt;</code></p>
 <h3 id='parameters-17'>Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th></th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>project_id</td>
+<td>required</td>
+<td>Project ID given when project is created</td>
+</tr>
+</tbody></table>
+<h2 id='project-thumbnail'>Project thumbnail</h2>
+<blockquote>
+<p>Example request:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> GET <span class="nt">-o</span> thumbnail.png
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer &lt;user-jwt-token&gt;"</span>
+  <span class="s2">"https://api.solvi.ag/v1/projects/&lt;project-id&gt;/thumbnail"</span>
+</code></pre></div>
+<p>This endpoint retrieves a small preview image of the project, the same image <code>thumbnail_url</code> names in every project response. It needs the same authentication as other requests, and answers <code>200 OK</code> with the image itself, with no redirect to follow.</p>
+
+<p>A project that has no preview image of its own, because it has not been processed yet or its processing failed, is answered with a satellite image of the area it covers instead. The media type says which image was sent: <code>image/png</code> for a project&#39;s own preview, <code>image/jpeg</code> for a satellite image, so read <code>Content-Type</code> rather than assume. A project whose area is unknown as well is answered with <code>404 Not Found</code>, and a satellite image that cannot be fetched with <code>502 Bad Gateway</code>.</p>
+<h3 id='http-request-24'>HTTP Request</h3>
+<p><code>GET https://api.solvi.ag/v1/projects/&lt;project_id&gt;/thumbnail</code></p>
+<h3 id='parameters-18'>Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -1851,8 +1889,8 @@ retrieved from the example above:</p>
 </blockquote>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> GET
   <span class="nt">-H</span> <span class="s2">"Authorization: Bearer &lt;user-jwt-token&gt;"</span>
-  <span class="s1">'https://api.solvi.ag/v1/projects/&lt;project-id&gt;/tiles/&lt;type&gt;
-</span></code></pre></div>
+  <span class="s2">"https://api.solvi.ag/v1/projects/&lt;project-id&gt;/tiles/&lt;type&gt;"</span>
+</code></pre></div>
 <blockquote>
 <p>Example response for <code>ortho</code> and <code>dem</code>:</p>
 </blockquote>
@@ -1894,9 +1932,9 @@ resolution (meters/pixel) is given by <code>resolution</code>.</p>
 <p>The <code>classes</code> property maps each class the detection found to its number of features. The class names come from the model the detection was run with, so they vary between projects: a maize detection may report <code>&quot;corn/-/-&quot;</code>, for example. Gaps are reported under the <code>missing</code> class, which is present only when the detection found any; <code>number_missing</code> is its count.</p>
 
 <p>The tiles draw every detected class in red, and missing plants in yellow behind them, matching how plant counts look in the Solvi web app.</p>
-<h3 id='http-request-24'>HTTP Request</h3>
+<h3 id='http-request-25'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v1/projects/&lt;project-id&gt;/tiles/&lt;type&gt;</code></p>
-<h3 id='parameters-18'>Parameters</h3>
+<h3 id='parameters-19'>Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2042,7 +2080,7 @@ resolution (meters/pixel) is given by <code>resolution</code>.</p>
 <td>When <code>true</code>, choosing this crop requires naming the crop with the quote&#39;s <code>crop_name</code> parameter; absent on the other choices</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-25'>HTTP Request</h3>
+<h3 id='http-request-26'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v1/plantai_crops</code></p>
 <h2 id='quoting-a-plant-count'>Quoting a Plant Count</h2>
 <blockquote>
@@ -2095,9 +2133,9 @@ resolution (meters/pixel) is given by <code>resolution</code>.</p>
 <li><code>400</code>: invalid parameters: a <code>detection_type</code> other than <code>dfy</code>, an unknown <code>mode</code> or <code>crop</code>, a missing or blank <code>crop_name</code> when <code>crop</code> is <code>other</code>, a <code>crop_name</code> together with a listed crop, a <code>crop</code> or <code>crop_name</code> with the <code>weed</code> mode, invalid <code>geojson</code> or coordinates outside WGS84, a project without a field, or an empty detection area</li>
 <li><code>409</code>: the project has not been successfully processed, or already has a plant count</li>
 </ul>
-<h3 id='http-request-26'>HTTP Request</h3>
+<h3 id='http-request-27'>HTTP Request</h3>
 <p><code>POST https://api.solvi.ag/v1/projects/&lt;project-id&gt;/plant_counts</code></p>
-<h3 id='parameters-19'>Parameters</h3>
+<h3 id='parameters-20'>Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2162,9 +2200,9 @@ resolution (meters/pixel) is given by <code>resolution</code>.</p>
 <li><code>402</code>: the account does not have enough credits to pay the quoted cost; the response body gives the required amount</li>
 <li><code>409</code>: the quote has already been accepted, or the project already has a plant count</li>
 </ul>
-<h3 id='http-request-27'>HTTP Request</h3>
+<h3 id='http-request-28'>HTTP Request</h3>
 <p><code>POST https://api.solvi.ag/v1/projects/&lt;project-id&gt;/plant_counts/accept</code></p>
-<h3 id='parameters-20'>Parameters</h3>
+<h3 id='parameters-21'>Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2218,7 +2256,7 @@ resolution (meters/pixel) is given by <code>resolution</code>.</p>
 </ul>
 
 <p>A project with a &quot;done for you&quot; plant count lists a single plant count, which is <code>processing</code> until Solvi has published it.</p>
-<h3 id='http-request-28'>HTTP Request</h3>
+<h3 id='http-request-29'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v1/projects/&lt;project-id&gt;/plant_counts</code></p>
 <h2 id='plant-count-data'>Plant Count data</h2>
 <blockquote>
@@ -2256,7 +2294,7 @@ resolution (meters/pixel) is given by <code>resolution</code>.</p>
 
 <p>Note that for &quot;done for you&quot; plant counts in legacy projects, processed before 2023-01-01, the returned result <em>may</em>
 be a single ZIP archive file containing a Shapefile. In newer projects, the returned data will always be uncompressed data in multiple files.</p>
-<h3 id='http-request-29'>HTTP Request</h3>
+<h3 id='http-request-30'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v1/projects/&lt;project-id&gt;/plant_counts/&lt;plant-count-id&gt;</code></p>
 <h1 id='tasks'>Tasks</h1>
 <p>Some operations take too long to answer in a single request. Instead, the request starts a <em>task</em> that runs in the background, and responds with <code>202 Accepted</code> and the task, with a <code>Location</code> header holding the task&#39;s URL. The task is then followed until it finishes, either by fetching it with the <a href="#get-a-task">get task</a> endpoint, or by receiving <code>task_status_changed</code> messages on the project&#39;s <a href="#webhooks">webhook</a>.</p>
@@ -2379,7 +2417,7 @@ be a single ZIP archive file containing a Shapefile. In newer projects, the retu
 <p>Fetches a <a href="#the-task-object">task</a>. Any user with access to the task&#39;s project can fetch it. A <code>404 Not found</code> is returned if the task does not exist, or the user doesn&#39;t have access to its project.</p>
 
 <p>When polling a task until it finishes, wait a few seconds between requests.</p>
-<h3 id='http-request-30'>HTTP Request</h3>
+<h3 id='http-request-31'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v2/tasks/&lt;task-id&gt;</code></p>
 <h2 id='list-tasks'>List tasks</h2>
 <blockquote>
@@ -2410,9 +2448,9 @@ be a single ZIP archive file containing a Shapefile. In newer projects, the retu
 <p>Lists the tasks started by the user, oldest first. Tasks for projects the user no longer has access to are left out.</p>
 
 <p>The response is an object with the tasks in <code>tasks</code>. Unlike the <a href="#lists-and-paging">lists of the v1 API</a>, the next page is given by <code>continuation_token</code> in the response body: when it is not <code>null</code>, more tasks may follow, and are fetched by repeating the request with the <code>continuation_token</code> parameter set to its value. A page can hold fewer tasks than <code>limit</code>, even none, while more follow; continue until <code>continuation_token</code> is <code>null</code>.</p>
-<h3 id='http-request-31'>HTTP Request</h3>
+<h3 id='http-request-32'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v2/tasks</code></p>
-<h3 id='parameters-21'>Parameters</h3>
+<h3 id='parameters-22'>Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2523,9 +2561,9 @@ Location: https://api.solvi.ag/v2/tasks/3f0c1d6e2a9b4c8d7e6f5a4b3c2d1e0f9a8b7c6d
 <p>If the project&#39;s zones are changed, for example on Solvi&#39;s web site, while the task is running, the task fails with the error code <code>conflict</code> and its statistics are not saved.</p>
 
 <p>A <code>404 Not found</code> is returned if the project does not exist, or the user is not allowed to edit it.</p>
-<h3 id='http-request-32'>HTTP Request</h3>
+<h3 id='http-request-33'>HTTP Request</h3>
 <p><code>POST https://api.solvi.ag/v2/projects/&lt;project-id&gt;/zonal_statistics</code></p>
-<h3 id='parameters-22'>Parameters</h3>
+<h3 id='parameters-23'>Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2554,7 +2592,7 @@ Location: https://api.solvi.ag/v2/tasks/3f0c1d6e2a9b4c8d7e6f5a4b3c2d1e0f9a8b7c6d
 
 <p><a id="creating-and-calculating-statistics-for-zones"></a></p>
 <h2 id='creating-and-calculating-statistics-for-zones-deprecated'>Creating and calculating statistics for zones (deprecated)</h2>
-<aside class="warning">This endpoint is deprecated and stops working on 1 June 2027. Use <a href="#calculating-statistics-for-zones">POST /v2/projects/&lt;project-id&gt;/zonal_statistics</a> instead, which calculates the statistics in a task rather than keeping the request open. Responses from this endpoint carry the <code>Deprecation</code> and <code>Sunset</code> headers (RFC 9745 and RFC 8594).</aside>
+<aside class="warning">This endpoint is deprecated and stops working on 1 August 2027. Use <a href="#calculating-statistics-for-zones">POST /v2/projects/&lt;project-id&gt;/zonal_statistics</a> instead, which calculates the statistics in a task rather than keeping the request open. Responses from this endpoint carry the <code>Deprecation</code> and <code>Sunset</code> headers (RFC 9745 and RFC 8594).</aside>
 
 <blockquote>
 <p>Example request:</p>
@@ -2671,9 +2709,9 @@ Location: https://api.solvi.ag/v2/tasks/3f0c1d6e2a9b4c8d7e6f5a4b3c2d1e0f9a8b7c6d
 <p>A <code>404 Not found</code> without a <code>code</code> means the project does not exist, or the user is not allowed to edit it.</p>
 
 <p>At most 10000 zones can be posted in one request. The request is answered when the statistics have been calculated, which for large projects or many zones can take a long time: if the calculation does not finish within 55 minutes, a <code>504 Gateway Timeout</code> is returned. A user can have at most two requests to this endpoint running at the same time; a third gets a <code>429 Too Many Requests</code> response with a <code>Retry-After</code> header, giving the number of seconds to wait before trying again.</p>
-<h3 id='http-request-33'>HTTP Request</h3>
+<h3 id='http-request-34'>HTTP Request</h3>
 <p><code>POST https://api.solvi.ag/v1/projects/&lt;project-id&gt;/zonal_statistics</code></p>
-<h3 id='parameters-23'>Parameters</h3>
+<h3 id='parameters-24'>Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2839,7 +2877,7 @@ Location: https://api.solvi.ag/v2/tasks/3f0c1d6e2a9b4c8d7e6f5a4b3c2d1e0f9a8b7c6d
 <li><code>400</code>: invalid parameters, or a <code>plant_health</code> index that is unknown or can&#39;t be calculated for the project</li>
 <li><code>409</code>: the project has not been successfully processed, or does not have the exported raster, for example an elevation export of a <code>dem_type</code> the project doesn&#39;t have</li>
 </ul>
-<h3 id='http-request-34'>HTTP Request</h3>
+<h3 id='http-request-35'>HTTP Request</h3>
 <p><code>POST https://api.solvi.ag/v2/projects/&lt;project-id&gt;/exports/&lt;export-type&gt;/quote</code></p>
 
 <p>where <code>&lt;export-type&gt;</code> is <code>ortho</code>, <code>elevation</code> or <code>plant_health</code>.</p>
@@ -2883,7 +2921,7 @@ Location: https://api.solvi.ag/v2/tasks/3f0c1d6e2a9b4c8d7e6f5a4b3c2d1e0f9a8b7c6d
 <li><code>409</code>: the quote has already been accepted, or the project has not been successfully processed or does not have the exported raster</li>
 <li><code>429</code>: the user is at the <a href="#limits">task limit</a>; the <code>Retry-After</code> header gives the number of seconds to wait</li>
 </ul>
-<h3 id='http-request-35'>HTTP Request</h3>
+<h3 id='http-request-36'>HTTP Request</h3>
 <p><code>POST https://api.solvi.ag/v2/projects/&lt;project-id&gt;/exports/&lt;export-type&gt;</code></p>
 
 <p>where <code>&lt;export-type&gt;</code> is <code>ortho</code>, <code>elevation</code> or <code>plant_health</code>.</p>
@@ -2904,7 +2942,7 @@ Location: https://api.solvi.ag/v2/tasks/3f0c1d6e2a9b4c8d7e6f5a4b3c2d1e0f9a8b7c6d
 <li><code>404</code>: the task does not exist, is not an export, has not succeeded, or the user doesn&#39;t have access to its project</li>
 <li><code>410</code>: the exported file is no longer stored; start the export again</li>
 </ul>
-<h3 id='http-request-36'>HTTP Request</h3>
+<h3 id='http-request-37'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v2/tasks/&lt;task-id&gt;/download</code></p>
 <h1 id='transactions'>Transactions</h1>
 <p>The Transactions API allows you to retrieve the user&#39;s credit and upload transaction history, including purchases and usage from project uploads and PlantAI detections.</p>
@@ -2957,9 +2995,9 @@ Location: https://api.solvi.ag/v2/tasks/3f0c1d6e2a9b4c8d7e6f5a4b3c2d1e0f9a8b7c6d
 <p>Retrieves the transaction history for the authenticated user, showing both usage (negative amounts) and purchases (positive amounts). By default, returns transactions from the last year. Transactions can be filtered by date range using the <code>from</code> and <code>to</code> parameters.</p>
 
 <p>Usage transactions include details about the related project and, for PlantAI detections, the analyzed area in hectares.</p>
-<h3 id='http-request-37'>HTTP Request</h3>
+<h3 id='http-request-38'>HTTP Request</h3>
 <p><code>GET https://api.solvi.ag/v1/transactions</code></p>
-<h3 id='parameters-24'>Parameters</h3>
+<h3 id='parameters-25'>Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
